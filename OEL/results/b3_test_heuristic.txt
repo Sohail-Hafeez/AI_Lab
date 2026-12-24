@@ -1,0 +1,21 @@
+Muhammad Ahmad (0000479502) | Kamran Iqbal (0000486690) | Muhammad Sohail Hafeez (0000486687) | Muhammad Ali (0000455268)
+
+States: 13104, moves: 37531, true cost from start h*(start) = 533.0
+Trap states (the goal can no longer be reached, caused by one-way streets): 18
+
+heuristic          h(start)  admissible  consistent  violations  avg h/h*
+zero                      0        True        True           0      0.00
+nearest                  32        True        True           0      0.17
+farthest                 74        True        True           0      0.25
+own                     418        True        True           0      0.88
+own_no_priority         352        True        True           0      0.85
+own_no_mst               81        True        True           0      0.51
+
+A* heuristic         cost  expanded   stored   time ms   mem KB
+zero                  533      6572     6731     109.7     1311
+nearest               533      5811     5622     163.4     1289
+farthest              533      4986     4834     133.6      764
+own                   533      1675     1622      37.2      223
+own_no_priority       533      2142     1941      54.4      218
+own_no_mst            533      3808     3591      89.6      596
+Muhammad Ahmad (0000479502) | Kamran Iqbal (0000486690) | Muhammad Sohail Hafeez (0000486687) | Muhammad Ali (0000455268)

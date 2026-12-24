@@ -1,0 +1,9 @@
+Muhammad Ahmad (0000479502) | Kamran Iqbal (0000486690) | Muhammad Sohail Hafeez (0000486687) | Muhammad Ali (0000455268)
+1. start state and goal test: OK
+2. one-way street (0, 4)->(0, 5): 'right' allowed, 'left' blocked: OK
+3. wind: terrain 3.0 -> east 2.0, west 4.0, north 3.0: OK
+4. priority: urgent S3 delivered at once, normal S1 only after the urgent ones: OK
+5. 5000 random legal moves: never a wall, never against an arrow, never below cheapest_step: OK
+6. reachable states: 13104  (upper limit 900 cells x 64 masks = 57600); goal reachable: True
+All checks passed.
+Muhammad Ahmad (0000479502) | Kamran Iqbal (0000486690) | Muhammad Sohail Hafeez (0000486687) | Muhammad Ali (0000455268)

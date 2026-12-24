@@ -1,0 +1,14 @@
+Muhammad Ahmad (0000479502) | Kamran Iqbal (0000486690) | Muhammad Sohail Hafeez (0000486687) | Muhammad Ali (0000455268)
+
+algorithm         status           cost  moves  expanded   stored   time ms    mem KB
+BFS               solved            621    114      6526     6731      71.7       844
+UCS               solved            533    114      6479     6731     122.2      1316
+Greedy(farthest)  solved            958    180       923     1040      16.9        59
+A*(zero)          solved            533    114      6572     6731     129.3      1315
+A*(nearest)       solved            533    114      5811     5622     238.4      1289
+A*(farthest)      solved            533    114      4986     4834     141.8       764
+DLS(limit 150)    node_limit          -      -    300001      150    3930.9        37
+IDS               node_limit          -      -    300001       17    4084.8         6
+
+Checks passed: UCS = A* (all admissible heuristics) = cheapest; BFS has the fewest moves; Greedy >= cheapest.
+Muhammad Ahmad (0000479502) | Kamran Iqbal (0000486690) | Muhammad Sohail Hafeez (0000486687) | Muhammad Ali (0000455268)

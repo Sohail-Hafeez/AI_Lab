@@ -1,9 +1,9 @@
+# secrets and environments (the Groq key lives in Project/.env and is never uploaded)
 .env
 venv/
+# python
 __pycache__/
 *.pyc
-.streamlit/secrets.toml
-
-# Word temp files and the instructor handout (not our work)
+# editor and Word temp files
+.vscode/
 ~$*
-CS-370*.pdf

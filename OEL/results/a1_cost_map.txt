@@ -1,0 +1,17 @@
+Muhammad Ahmad (0000479502) | Kamran Iqbal (0000486690) | Muhammad Sohail Hafeez (0000486687) | Muhammad Ali (0000455268)
+
+Instance 41bb3ef8  grid 30x30  prices [3, 6, 8, 9]
+Both methods give identical cost maps: True
+Blocked cells (infinite cost): 194 of 900
+
+Speed test on our city (900 cells), average of 2000 runs:
+  Python loop : 0.8647 ms
+  NumPy       : 0.0489 ms
+  NumPy is 17.7x faster
+
+Speed test on a big grid (250000 cells):
+  Python loop : 263.42 ms
+  NumPy       : 5.80 ms
+  NumPy is 45.4x faster
+
+Muhammad Ahmad (0000479502) | Kamran Iqbal (0000486690) | Muhammad Sohail Hafeez (0000486687) | Muhammad Ali (0000455268)

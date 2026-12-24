@@ -1,0 +1,11 @@
+Muhammad Ahmad (0000479502) | Kamran Iqbal (0000486690) | Muhammad Sohail Hafeez (0000486687) | Muhammad Ali (0000455268)
+
+Start (7, 10). Stops: S1(19, 23), S2(13, 21), S3(27, 27)!, S4(17, 4)!, S5(9, 24), S6(27, 26)   (! = urgent)
+
+STUCK at (15, 6) after 12 moves (cost 62) while heading to S4(17, 4), 4 cells away.
+Legal moves from here: up -> (14, 6), right -> (15, 7)
+Every legal move increases the distance to the target, so the reflex agent refuses all of them.
+Parcels delivered: 0 of 6 []
+
+A search agent (A*) solves the same city with cost 533 in 114 moves.
+Muhammad Ahmad (0000479502) | Kamran Iqbal (0000486690) | Muhammad Sohail Hafeez (0000486687) | Muhammad Ali (0000455268)

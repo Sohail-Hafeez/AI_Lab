@@ -1,0 +1,9 @@
+Muhammad Ahmad (0000479502) | Kamran Iqbal (0000486690) | Muhammad Sohail Hafeez (0000486687) | Muhammad Ali (0000455268)
+
+algorithm                 cost  moves  road  grass  mud  ford   delivery order
+A* (own heuristic)         533    114    61     32   17     4   S4 -> S3 -> S6 -> S1 -> S2 -> S5
+BFS (fewest moves)         621    114    45     31   28    10   S4 -> S3 -> S6 -> S1 -> S2 -> S5
+Greedy (own heuristic)     624    123    60     29   25     9   S4 -> S3 -> S6 -> S1 -> S5 -> S2
+
+Saved results/c3_routes.png
+Muhammad Ahmad (0000479502) | Kamran Iqbal (0000486690) | Muhammad Sohail Hafeez (0000486687) | Muhammad Ali (0000455268)

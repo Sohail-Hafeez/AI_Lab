@@ -1,0 +1,21 @@
+Muhammad Ahmad (0000479502) | Kamran Iqbal (0000486690) | Muhammad Sohail Hafeez (0000486687) | Muhammad Ali (0000455268)
+
+(a) OUR INSTANCE (single run)
+heuristic               cost   nodes   vs full   time ms
+full (ours)              533    1675     1.00x      65.4
+- priority split         533    2142     1.28x      35.6
+- MST term               533    3808     2.27x      68.0
+- priority and MST       533    4404     2.63x      85.7
+baseline (farthest)      533    4986     2.98x     123.5
+
+(b) 20 RANDOM SCENARIOS: A* nodes expanded and runtime, mean +- 95% CI
+heuristic                     nodes expanded   vs full             time ms
+full (ours)                   23.6 +- 4.9        1.00x        0.54 +- 0.11 
+- priority split              41.9 +- 9.2        1.78x        0.94 +- 0.27 
+- MST term                    72.8 +- 15.0       3.09x        1.56 +- 0.41 
+- priority and MST           100.3 +- 13.6       4.26x        1.83 +- 0.25 
+baseline (farthest)          122.7 +- 17.5       5.21x        2.74 +- 0.37 
+All variants found the same optimal cost on every scenario (checked).
+
+Saved results/c4_ablation.png
+Muhammad Ahmad (0000479502) | Kamran Iqbal (0000486690) | Muhammad Sohail Hafeez (0000486687) | Muhammad Ali (0000455268)

@@ -1,0 +1,64 @@
+Muhammad Ahmad (0000479502) | Kamran Iqbal (0000486690) | Muhammad Sohail Hafeez (0000486687) | Muhammad Ali (0000455268)
+
+EXPERIMENT 1: our real city (the best plan has 114 moves)
+IDS gets a work budget of 300,000 expansions (a safety brake, as before).
+
+memory limit = 500 states
+  algorithm             result          cost    expanded   stored        time
+  A* (our heuristic)    memory_limit       -         447      501      0.01 s
+  UCS                   memory_limit       -         460      501      0.01 s
+  IDS                   node_limit         -      300001       17      4.51 s
+
+memory limit = 1000 states
+  algorithm             result          cost    expanded   stored        time
+  A* (our heuristic)    memory_limit       -        1067     1001      0.02 s
+  UCS                   memory_limit       -         963     1001      0.02 s
+  IDS                   node_limit         -      300001       17      4.25 s
+
+memory limit = 1700 states
+  algorithm             result          cost    expanded   stored        time
+  A* (our heuristic)    solved           533        1675     1622      0.03 s
+  UCS                   memory_limit       -        1677     1701      0.03 s
+  IDS                   node_limit         -      300001       17      4.00 s
+
+memory limit = 8000 states
+  algorithm             result          cost    expanded   stored        time
+  A* (our heuristic)    solved           533        1675     1622      0.03 s
+  UCS                   solved           533        6479     6731      0.11 s
+  IDS                   node_limit         -      300001       17      4.51 s
+
+
+EXPERIMENT 2: mini delivery  start (15, 21), stops [(11, 21), (14, 24)] (first urgent), best plan: 10 moves, cost 63
+
+No memory limit:
+  algorithm             result          cost    expanded   stored        time
+  A* (our heuristic)    solved            63          10       23      0.00 s
+  UCS                   solved            63         144      176      0.00 s
+  IDS                   solved            63        1208       10      0.01 s
+
+memory limit = 10 states
+  algorithm             result          cost    expanded   stored        time
+  A* (our heuristic)    memory_limit       -           4       11      0.00 s
+  UCS                   memory_limit       -           6       11      0.00 s
+  IDS                   solved            63        1208       10      0.01 s
+
+memory limit = 13 states
+  algorithm             result          cost    expanded   stored        time
+  A* (our heuristic)    memory_limit       -           6       14      0.00 s
+  UCS                   memory_limit       -           8       14      0.00 s
+  IDS                   solved            63        1208       10      0.01 s
+
+memory limit = 20 states
+  algorithm             result          cost    expanded   stored        time
+  A* (our heuristic)    memory_limit       -           9       21      0.00 s
+  UCS                   memory_limit       -          14       21      0.00 s
+  IDS                   solved            63        1208       10      0.02 s
+
+memory limit = 28 states
+  algorithm             result          cost    expanded   stored        time
+  A* (our heuristic)    solved            63          10       23      0.00 s
+  UCS                   memory_limit       -          19       29      0.00 s
+  IDS                   solved            63        1208       10      0.01 s
+
+Saved results/b5_memory.png
+Muhammad Ahmad (0000479502) | Kamran Iqbal (0000486690) | Muhammad Sohail Hafeez (0000486687) | Muhammad Ali (0000455268)

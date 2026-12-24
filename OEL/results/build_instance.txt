@@ -1,0 +1,13 @@
+Muhammad Ahmad (0000479502) | Kamran Iqbal (0000486690) | Muhammad Sohail Hafeez (0000486687) | Muhammad Ali (0000455268)
+Saved instance.json for city 41bb3ef8
+Twists: ['one_way_streets', 'wind_drift', 'parcel_priority']
+One-way connections: 167 of 1085 (layout attempts needed: 1)
+Wind: blows east, strength 1
+Stops:
+  S1 at (19, 23)  normal
+  S2 at (13, 21)  normal
+  S3 at (27, 27)  URGENT
+  S4 at (17, 4)  URGENT
+  S5 at (9, 24)  normal
+  S6 at (27, 26)  normal
+Muhammad Ahmad (0000479502) | Kamran Iqbal (0000486690) | Muhammad Sohail Hafeez (0000486687) | Muhammad Ali (0000455268)

@@ -1,0 +1,16 @@
+Muhammad Ahmad (0000479502) | Kamran Iqbal (0000486690) | Muhammad Sohail Hafeez (0000486687) | Muhammad Ali (0000455268)
+
+Optimal plan cost (A* with our admissible heuristic): 533
+
+ weight w  admissible  over-guessed  plan cost      gap   gap %  moves  expanded  time ms  mem KB
+     1.00        True       0/13086        533        0    0.0%    114      1675     36.1     223
+     1.10       False    6992/13086        533        0    0.0%    114      1355    114.5     113
+     1.25       False    8535/13086        533        0    0.0%    114      1245     28.9     114
+     1.50       False   10762/13086        533        0    0.0%    114       877     28.5     114
+     2.00       False   12218/13086        533        0    0.0%    114       639     15.3      59
+     3.00       False   12394/13086        588       55   10.3%    123       800     24.8      62
+     5.00       False   12394/13086        596       63   11.8%    123       812     19.8      58
+
+HEADLINE CASE: w = 3.0. A* with the inflated heuristic expands 800 states instead of 1675 (52% fewer) and is 1.5x faster,
+but its plan costs 588 instead of 533: a gap of 55 (10.3% worse).
+Muhammad Ahmad (0000479502) | Kamran Iqbal (0000486690) | Muhammad Sohail Hafeez (0000486687) | Muhammad Ali (0000455268)
