@@ -1,0 +1,67 @@
+========================================================================================================
+TASK 2  FLEET SCHEDULING   (CSP: backtracking + MRV + forward checking, and min-conflicts)
+Muhammad Ahmad (0000479502) | Kamran Iqbal (0000486690) | Muhammad Sohail Hafeez (0000486687) | Muhammad Ali (0000455268)
+========================================================================================================
+
+Instance: 5 vehicles, capacity 5, 10 slots, time windows 3 slots wide, depot limit 1 trip start per slot, special classes ['cold_chain', 'fragile']
+Vehicle abilities: V0: standard, cold_chain, fragile; V1: standard; V2: standard, cold_chain; V3: standard, fragile; V4: standard
+Slot length 150 cost units; two parcels in the same slot must be within 75 cost units of each other.
+
+CONSTRAINT TABLE
+  rule | name          | what it says                                                                               | kind
+  (a)  | time window   | the slot is inside the parcel's 3-slot window, and the depot can be reached in time        | one parcel (domain)
+  (b)  | special       | cold-chain / fragile parcels only on vehicles that can carry them                          | one parcel (domain)
+  (c)  | capacity      | a vehicle delivers at most 5 parcels in one slot                                           | group of parcels
+  (d)  | driving time  | same vehicle, different slots: gap x slot length >= OEL planner cost(earlier -> later);    | pair of parcels
+       |               | same slot: places within 75 cost units (one way or the other)                              |
+  (e)  | depot         | at most 1 vehicle STARTS a trip from the depot in a slot (instance: charging_bays = 1)     | group of parcels
+  (f)  | our twist     | parcel priority: on one vehicle an urgent parcel is never later than a normal parcel       | pair of parcels
+
+SURVEY OF 12 RANDOM 33-PARCEL DAYS (backtracking + MRV + FC, 5 s each)
+   day1  no answer in time    211,357 assignments   5.01 s
+   day2  solved                    36 assignments   0.02 s
+   day3  no answer in time     82,093 assignments   5.00 s
+   day4  no answer in time    161,512 assignments   5.00 s
+   day5  no answer in time     50,300 assignments   5.00 s
+   day6  no answer in time    132,246 assignments   5.00 s
+   day7  no answer in time    205,301 assignments   5.01 s
+   day8  no answer in time     44,941 assignments   5.00 s
+   day9  no answer in time    120,882 assignments   5.01 s
+   day10 solved                    37 assignments   0.00 s
+   day11 no answer in time    166,568 assignments   5.00 s
+   day12 no answer in time    119,210 assignments   5.00 s
+   2 of 12 random days were solved, 0 proved unsolvable, the rest unresolved in time.
+   Random days are therefore often hard or impossible with these rules. The daily instance is the first solvable one: day2.
+
+Instances built in 96s (costs come from the OEL planner).
+  daily                     33 parcels: urgent 12, cold-chain 6, fragile 6; average options per parcel 11.7
+  stress (planted)         131 parcels: urgent 26, cold-chain 16, fragile 10; average options per parcel 13.2
+  stress (purely random)   131 parcels: urgent 34, cold-chain 17, fragile 18; average options per parcel 12.6
+  The 'planted' stress day is built around a hidden valid timetable, so we KNOW a solution exists (the solvers never see it).
+
+RUNNING ...
+
+RESULTS TABLE
+instance                   | method                         | result             |    assignments tried |    run time (s)
+------------------------------------------------------------------------------------------------------------------------
+daily (33 parcels)         | backtracking + MRV + FC        | solved             |                   36 |            0.00
+daily (33 parcels)         | backtracking + MRV only        | no answer (limit)  |              115,539 |           15.01
+daily (33 parcels)         | backtracking + FC only         | no answer (limit)  |              394,399 |           15.00
+daily (33 parcels)         | plain backtracking (no MRV/FC) | no answer (limit)  |              149,508 |           15.00
+daily (33 parcels)         | min-conflicts                  | solved 10/10       |           194 +- 93   |     0.22 +- 0.15
+stress (131, planted)      | backtracking + MRV + FC        | no answer (limit)  |            1,446,738 |           60.01
+stress (131, planted)      | min-conflicts                  | solved 10/10       |         1,641 +- 1,363 |     5.92 +- 6.14
+stress (131, random)       | backtracking + MRV + FC        | PROVED unsolvable  |                1,740 |            1.45
+stress (131, random)       | min-conflicts                  | failed (best 14 left) |             0 +- 0    |     0.00 +- 0.00
+min-conflicts rows: mean +- standard deviation over the runs that solved it. 'assignments tried' = how many times a parcel was given a value.
+Backtracking on the stress instances was stopped after 60 s; the weaker backtracking variants after 15 s.
+Every 'solved' schedule was re-checked by the independent checker: 0 rule violations.
+
+WHEN DOES EACH METHOD WORK BETTER?
+  * Small, tightly constrained problem (daily day): backtracking with MRV + forward checking is exact. It solves the day with very few
+    assignments, and it can also PROVE that no schedule exists (the purely random 131-parcel day). Min-conflicts also solved the daily day.
+  * Big problem with many solutions (planted stress day): backtracking gets lost deep in the tree and makes a huge number of
+    assignments without finishing, while min-conflicts repairs a bad timetable step by step and finishes in about a second.
+  * Min-conflicts can never prove that no solution exists: on the random 131-parcel day it just stops with some conflicts left.
+
+Muhammad Ahmad (0000479502) | Kamran Iqbal (0000486690) | Muhammad Sohail Hafeez (0000486687) | Muhammad Ali (0000455268)

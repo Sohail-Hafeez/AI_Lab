@@ -1,0 +1,61 @@
+====================================================================================================
+TASK 1  RIVAL AGENT   (Minimax and Alpha-Beta, own evaluation function, slip and replanning)
+Muhammad Ahmad (0000479502) | Kamran Iqbal (0000486690) | Muhammad Sohail Hafeez (0000486687) | Muhammad Ali (0000455268)
+Rival = blocker, alpha-beta depth 5; slip probability 0.27; windows 7x7 of the real city; time limit = best tour + 8 rounds
+====================================================================================================
+
+A. NODES PER DEPTH  (average over 30 start states; depth counted in plies; values are checked to be equal)
+depth |      Minimax |   Alpha-Beta |  Alpha-Beta + ordering | saving (plain) | saving (ordered)
+    1 |            5 |            5 |                      5 |           0.0% |             0.0%
+    2 |           17 |           12 |                     15 |          26.8% |            12.2%
+    3 |           63 |           34 |                     45 |          45.3% |            28.1%
+    4 |          231 |           89 |                    106 |          61.4% |            54.1%
+    5 |          860 |          233 |                    251 |          72.9% |            70.8%
+    6 |        3,240 |          611 |                    584 |          81.1% |            82.0%
+Alpha-Beta never changes the answer, it only skips branches that cannot matter. Ordering also counts the evaluations it spends.
+
+B. TUNING THE EVALUATION WEIGHTS  (20 tuning games, different seeds from the test games; vehicle depth 4)
+Method: coordinate search. For each feature try weight x0.5 and x2 (sign kept); keep a change only if the score gets strictly better.
+Score = wins + 0.5 * draws.
+  start (default weights): score 7.5 / 20
+  cost_to_go      x0.5 -> score 7.5  (not better)
+  cost_to_go      x2.0 -> score 6.0  (not better)
+  delivered       x0.5 -> score 7.5  (not better)
+  delivered       x2.0 -> score 7.5  (not better)
+  rival_distance  x0.5 -> score 6.0  (not better)
+  rival_distance  x2.0 -> score 8.0  (better, keep)  weight 6 -> 12
+  rival_blocks    x0.5 -> score 8.0  (not better)
+  rival_blocks    x2.0 -> score 7.5  (not better)
+  time_slack      x0.5 -> score 8.0  (not better)
+  time_slack      x2.0 -> score 8.0  (not better)
+  mobility        x0.5 -> score 8.5  (better, keep)  weight 2 -> 1
+  mobility        x2.0 -> score 8.0  (not better)
+  tuning took 35s. tuned score on tuning games: 8.5 / 20
+  weights:   cost_to_go: -1 -> -1   delivered: 60 -> 60   rival_distance: 6 -> 12   rival_blocks: -30 -> -30   time_slack: 3 -> 3   mobility: 2 -> 1
+
+C. EVALUATION  (40 test games, vehicle depth 4, slip 0.27, rival blocker depth 5)
+setting                            | Win                          | Draw                         | Loss                        
+tuned weights, slip 0.27           |   3 ( 7.5%, CI  2.6-19.9%) |  27 (67.5%, CI 52.0-79.9%) |  10 (25.0%, CI 14.2-40.2%)
+default weights, slip 0.27         |   4 (10.0%, CI  4.0-23.1%) |  24 (60.0%, CI 44.6-73.7%) |  12 (30.0%, CI 18.1-45.4%)
+tuned weights, no slip (0.00)      |   6 (15.0%, CI  7.1-29.1%) |  33 (82.5%, CI 68.0-91.3%) |   1 ( 2.5%, CI  0.4-12.9%)
+
+vehicle depth 1 (tuned, slip 0.27) |   2 ( 5.0%, CI  1.4-16.5%) |  29 (72.5%, CI 57.2-83.9%) |   9 (22.5%, CI 12.3-37.5%)
+vehicle depth 2 (tuned, slip 0.27) |   3 ( 7.5%, CI  2.6-19.9%) |  30 (75.0%, CI 59.8-85.8%) |   7 (17.5%, CI  8.7-32.0%)
+vehicle depth 3 (tuned, slip 0.27) |   4 (10.0%, CI  4.0-23.1%) |  27 (67.5%, CI 52.0-79.9%) |   9 (22.5%, CI 12.3-37.5%)
+vehicle depth 4 (tuned, slip 0.27) |   3 ( 7.5%, CI  2.6-19.9%) |  27 (67.5%, CI 52.0-79.9%) |  10 (25.0%, CI 14.2-40.2%)
+vehicle depth 5 (tuned, slip 0.27) |   4 (10.0%, CI  4.0-23.1%) |  26 (65.0%, CI 49.5-77.9%) |  10 (25.0%, CI 14.2-40.2%)
+
+REPLANNING (tuned weights, slip 0.27)  per game, mean +- 95% CI
+  rounds played                                 15.30 +- 1.37
+  slips                                          4.60 +- 0.67
+  searches in total                             13.53 +- 1.43
+  replans caused by a slip                       4.15 +- 0.71
+  replans caused by an unexpected rival move     7.28 +- 1.32
+  replans because the plan ran out               1.10 +- 0.33
+  replanning forced by events (slip or rival): 457 times in 612 vehicle moves = 74.7% of moves
+  of 184 slips, 166 forced a new search (a slip that happens to leave the plan valid needs no search, and the next move also counts if the rival then deviates)
+  nodes per vehicle search (depth 4, ordered alpha-beta): 113 +- 10
+  nodes per rival search (depth 5, ordered alpha-beta): 256 +- 28
+  searching EVERY move instead of reusing the plan: 604 searches vs 541 with plan reuse (same games and slips)
+
+Muhammad Ahmad (0000479502) | Kamran Iqbal (0000486690) | Muhammad Sohail Hafeez (0000486687) | Muhammad Ali (0000455268)

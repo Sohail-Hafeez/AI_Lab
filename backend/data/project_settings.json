@@ -1,0 +1,56 @@
+{
+ "fleet_size": 5,
+ "vehicle_capacity": 5,
+ "vehicle_capabilities": [
+  [
+   "standard",
+   "cold_chain",
+   "fragile"
+  ],
+  [
+   "standard"
+  ],
+  [
+   "standard",
+   "cold_chain"
+  ],
+  [
+   "standard",
+   "fragile"
+  ],
+  [
+   "standard"
+  ]
+ ],
+ "special_parcel_classes": [
+  "cold_chain",
+  "fragile"
+ ],
+ "parcels_per_day": 33,
+ "stress_test_parcels": 131,
+ "horizon_slots": 10,
+ "time_window_width_slots": 3,
+ "charging_bays": 1,
+ "bn_extra_causes": [
+  "vehicle_condition",
+  "roadworks"
+ ],
+ "risk_lambda": 1.33,
+ "disruptions": [
+  {
+   "slot": 4,
+   "type": "road_closure",
+   "target": 2
+  },
+  {
+   "slot": 6,
+   "type": "rush_parcel",
+   "target": 4
+  },
+  {
+   "slot": 8,
+   "type": "rival_swarm",
+   "target": 4
+  }
+ ]
+}

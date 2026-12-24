@@ -1,0 +1,53 @@
+====================================================================================================
+TASK 4  INTEGRATED SYSTEM: C0 (OEL planner only) vs C1 (+ CSP scheduling) vs C2 (+ risk-aware costs)
+Muhammad Ahmad (0000479502) | Kamran Iqbal (0000486690) | Muhammad Sohail Hafeez (0000486687) | Muhammad Ali (0000455268)
+====================================================================================================
+day  1: weather clear rush hour no  ambush cells   9  (elapsed 9s)
+    C0: on-time  55.9%   route cost     2692   interceptions  4   delivered 34
+    C1: on-time  97.1%   route cost     3432   interceptions  3   delivered 34
+    C2: on-time  97.1%   route cost     3440   interceptions  3   delivered 34
+day  2: weather clear rush hour no  ambush cells  16  (elapsed 12s)
+    C0: on-time  82.4%   route cost     2769   interceptions  4   delivered 34
+    C1: on-time  97.1%   route cost     4212   interceptions  6   delivered 34
+    C2: on-time  97.1%   route cost     4333   interceptions  6   delivered 34
+day  3: weather clear rush hour yes ambush cells  13  (elapsed 16s)
+    C0: on-time  58.8%   route cost     2201   interceptions  3   delivered 34
+    C1: on-time 100.0%   route cost     2977   interceptions  1   delivered 34
+    C2: on-time 100.0%   route cost     3122   interceptions  1   delivered 34
+day  4: weather clear rush hour no  ambush cells   8  (elapsed 20s)
+    C0: on-time  60.6%   route cost     2000   interceptions  0   delivered 33
+    C1: on-time  97.1%   route cost     3503   interceptions  1   delivered 34
+    C2: on-time  97.1%   route cost     3688   interceptions  2   delivered 34
+day  5: weather clear rush hour no  ambush cells   8  (elapsed 23s)
+    C0: on-time  55.9%   route cost     2367   interceptions  3   delivered 34
+    C1: on-time 100.0%   route cost     3646   interceptions  8   delivered 33
+    C2: on-time 100.0%   route cost     3673   interceptions  8   delivered 33
+day  6: weather rain  rush hour no  ambush cells  16  (elapsed 24s)
+    C0: on-time  55.9%   route cost     2630   interceptions  6   delivered 34
+    C1: on-time 100.0%   route cost     2820   interceptions  5   delivered 33
+    C2: on-time  97.0%   route cost     2903   interceptions  6   delivered 33
+day  7: weather clear rush hour no  ambush cells  13  (elapsed 26s)
+    C0: on-time  50.0%   route cost     4090   interceptions  9   delivered 34
+    C1: on-time 100.0%   route cost     4062   interceptions 11   delivered 34
+    C2: on-time  97.1%   route cost     4306   interceptions 13   delivered 34
+day  8: weather clear rush hour yes ambush cells  13  (elapsed 29s)
+    C0: on-time  66.7%   route cost     2546   interceptions  7   delivered 33
+    C1: on-time 100.0%   route cost     2700   interceptions  8   delivered 33
+    C2: on-time 100.0%   route cost     2714   interceptions  8   delivered 33
+day  9: weather clear rush hour no  ambush cells  16  (elapsed 32s)
+    C0: on-time  61.8%   route cost     3202   interceptions 11   delivered 34
+    C1: on-time 100.0%   route cost     2654   interceptions  4   delivered 33
+    C2: on-time 100.0%   route cost     2609   interceptions  3   delivered 33
+day 10: weather clear rush hour no  ambush cells  10  (elapsed 34s)
+    C0: on-time  44.1%   route cost     3358   interceptions  6   delivered 34
+    C1: on-time  91.2%   route cost     3840   interceptions  6   delivered 34
+    C2: on-time  91.2%   route cost     4016   interceptions  8   delivered 34
+
+RESULTS over 10 simulated days (mean +- 95% confidence interval, 1.96 x standard error)
+config                         |   on-time rate (%) |     total route cost |  rival interceptions
+C0  OEL planner only           |        59.2 +- 6.4  |        2,786 +- 382    |          5.30 +- 1.98
+C1  C0 + CSP scheduling        |        98.2 +- 1.8  |        3,385 +- 353    |          5.30 +- 1.98
+C2  C1 + risk-aware costs      |        97.6 +- 1.7  |        3,480 +- 391    |          5.80 +- 2.26
+Same parcels, same delay dice and same ambush cells for the three configurations on every day.
+
+Muhammad Ahmad (0000479502) | Kamran Iqbal (0000486690) | Muhammad Sohail Hafeez (0000486687) | Muhammad Ali (0000455268)

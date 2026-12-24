@@ -1,0 +1,118 @@
+====================================================================================================
+TASK 3  DELIVERY RISK   (Bayesian network, exact inference, rejection sampling, risk-aware planning)
+Muhammad Ahmad (0000479502) | Kamran Iqbal (0000486690) | Muhammad Sohail Hafeez (0000486687) | Muhammad Ali (0000455268)
+====================================================================================================
+
+1. SIMULATOR: 5000 delivery trips simulated, 2010 were late (40.2%).
+   Every probability table is estimated by counting. Smallest number of trips behind any table row: 38.
+   Edges: weather->congestion, rush_hour->congestion, weather->delay, congestion->delay, vehicle_condition->delay, roadworks->delay
+
+   PROBABILITY TABLES  (P(node | parents), estimated by counting; last column: number of trips behind the row)
+
+   weather   (parents: none)
+     P(weather=clear) | P(weather=rain) | trips
+                0.711 |           0.289 | 5000
+
+   rush_hour   (parents: none)
+     P(rush_hour=no) | P(rush_hour=yes) | trips
+               0.656 |            0.344 | 5000
+
+   congestion   (parents: weather, rush_hour)
+     weather            | rush_hour          | P(congestion=low) | P(congestion=high) | trips
+     clear              | no                 |             0.897 |              0.103 | 2349
+     clear              | yes                |             0.512 |              0.488 | 1207
+     rain               | no                 |             0.698 |              0.302 | 932
+     rain               | yes                |             0.213 |              0.787 | 512
+
+   vehicle_condition   (parents: none)
+     P(vehicle_condition=good) | P(vehicle_condition=poor) | trips
+                         0.799 |                     0.201 | 5000
+
+   roadworks   (parents: none)
+     P(roadworks=no) | P(roadworks=yes) | trips
+               0.751 |            0.249 | 5000
+
+   delay   (parents: weather, congestion, vehicle_condition, roadworks)
+     weather            | congestion         | vehicle_condition  | roadworks          | P(delay=no) | P(delay=yes) | trips
+     clear              | low                | good               | no                 |       0.979 |        0.021 | 1660
+     clear              | low                | good               | yes                |       0.517 |        0.483 | 540
+     clear              | low                | poor               | no                 |       0.769 |        0.231 | 389
+     clear              | low                | poor               | yes                |       0.147 |        0.853 | 136
+     clear              | high               | good               | no                 |       0.384 |        0.616 | 500
+     clear              | high               | good               | yes                |       0.024 |        0.976 | 164
+     clear              | high               | poor               | no                 |       0.120 |        0.880 | 125
+     clear              | high               | poor               | yes                |       0.000 |        1.000 | 42
+     rain               | low                | good               | no                 |       0.848 |        0.152 | 455
+     rain               | low                | good               | yes                |       0.262 |        0.738 | 141
+     rain               | low                | poor               | no                 |       0.492 |        0.508 | 126
+     rain               | low                | poor               | yes                |       0.026 |        0.974 | 38
+     rain               | high               | good               | no                 |       0.170 |        0.830 | 393
+     rain               | high               | good               | yes                |       0.007 |        0.993 | 141
+     rain               | high               | poor               | no                 |       0.018 |        0.982 | 109
+     rain               | high               | poor               | yes                |       0.000 |        1.000 | 41
+
+2. EXACT INFERENCE (pgmpy, variable elimination)  and our own brute-force check
+   question                                         | pgmpy exact | own enumeration
+   Q1  P(delay | rain, rush hour)                   |      0.7806 |          0.7806
+   Q2  P(delay | clear, no rush hour)               |      0.2440 |          0.2440
+   Q3  P(delay | rush hour)   [weather missing]     |      0.5523 |          0.5523
+   Q4  P(congestion high | delay)                   |      0.6102 |          0.6102
+   E1  P(poor vehicle)  [no evidence]               |      0.2012 |          0.2012
+   E2  P(poor vehicle | delay)                      |      0.2953 |          0.2953
+   E3  P(poor vehicle | delay, roadworks)           |      0.2551 |          0.2551
+   E4  P(poor vehicle | delay, no roadworks)        |      0.3277 |          0.3277
+
+   EXPLAINING AWAY: a late delivery makes a poor vehicle more likely (0.201 -> 0.295). If we also learn that there were roadworks (another explanation for the delay), the poor vehicle becomes less likely again (0.255); with no roadworks it is even more likely (0.328).
+   Real-life picture: your friend is late. You suspect his old car. Then you hear there was a big accident on his road,
+   so the accident explains the delay and you stop blaming the car.
+
+   REJECTION SAMPLING (our own code) against exact answers, 20 repeats of each size
+   question                                         |       N | mean estimate | mean |error| | worst |error| | kept samples
+   Q1  P(delay | rain, rush hour)                   |   1,000 |        0.7705 |       0.0322 |        0.0747 |           98
+   Q1  P(delay | rain, rush hour)                   | 100,000 |        0.7821 |       0.0029 |        0.0117 |        9,928
+   Q2  P(delay | clear, no rush hour)               |   1,000 |        0.2486 |       0.0140 |        0.0302 |          467
+   Q2  P(delay | clear, no rush hour)               | 100,000 |        0.2440 |       0.0016 |        0.0040 |       46,703
+   Q3  P(delay | rush hour)   [weather missing]     |   1,000 |        0.5475 |       0.0210 |        0.0777 |          345
+   Q3  P(delay | rush hour)   [weather missing]     | 100,000 |        0.5531 |       0.0025 |        0.0064 |       34,369
+   Q4  P(congestion high | delay)                   |   1,000 |        0.6072 |       0.0190 |        0.0449 |          401
+   Q4  P(congestion high | delay)                   | 100,000 |        0.6099 |       0.0020 |        0.0047 |       40,278
+   E1  P(poor vehicle)  [no evidence]               |   1,000 |        0.1996 |       0.0090 |        0.0262 |        1,000
+   E1  P(poor vehicle)  [no evidence]               | 100,000 |        0.2008 |       0.0009 |        0.0028 |      100,000
+   E2  P(poor vehicle | delay)                      |   1,000 |        0.3034 |       0.0139 |        0.0307 |          401
+   E2  P(poor vehicle | delay)                      | 100,000 |        0.2954 |       0.0015 |        0.0037 |       40,278
+   E3  P(poor vehicle | delay, roadworks)           |   1,000 |        0.2551 |       0.0219 |        0.0540 |          180
+   E3  P(poor vehicle | delay, roadworks)           | 100,000 |        0.2561 |       0.0025 |        0.0064 |       18,004
+   E4  P(poor vehicle | delay, no roadworks)        |   1,000 |        0.3424 |       0.0285 |        0.0741 |          221
+   E4  P(poor vehicle | delay, no roadworks)        | 100,000 |        0.3271 |       0.0023 |        0.0052 |       22,274
+   With 100 times more samples the error is about 10 times smaller (error ~ 1/sqrt(samples)). Questions with rare evidence
+   keep few samples, so they are the least accurate.
+
+3. RISK-AWARE PLANNING   (today: rain, rush hour = yes; lambda = 1.33 from the instance)
+   cost of a road is multiplied by (1 + lambda * P(delay)); P(delay) comes from exact inference per zone
+   zone   | roadworks | congestion | P(delay) | multiplier
+   (0, 0) | no        | low        |    0.223 |      1.297
+   (0, 1) | no        | low        |    0.223 |      1.297
+   (0, 2) | no        | low        |    0.223 |      1.297
+   (1, 0) | no        | low        |    0.223 |      1.297
+   (1, 1) | no        | high       |    0.860 |      2.144
+   (1, 2) | no        | high       |    0.860 |      2.144
+   (2, 0) | yes       | low        |    0.785 |      2.044
+   (2, 1) | no        | low        |    0.223 |      1.297
+   (2, 2) | no        | low        |    0.223 |      1.297
+
+   Does the route change?  (route cost under today's risky prices; A* with our own heuristic)
+   trip                       | same route? | old route: base cost | old route: risk cost | new route: risk cost |  avg P(delay) old -> new
+   depot -> all 6 stops       | NO          |                  533 |                  814 |                  810 |      0.372 -> 0.367
+   depot -> S6                | NO          |                  166 |                  301 |                  259 |      0.533 -> 0.253
+   S4 -> S1                   | NO          |                  131 |                  275 |                  237 |      0.655 -> 0.334
+   depot -> S3                | NO          |                  181 |                  321 |                  291 |      0.496 -> 0.247
+   S4 -> S5                   | NO          |                  168 |                  259 |                  234 |      0.351 -> 0.223
+   S5 -> S4                   | NO          |                  151 |                  259 |                  250 |      0.575 -> 0.449
+   14 of 37 trips get a different route when risk is included.
+
+   EXAMPLE ROUTE THAT CHANGES: depot -> S6
+   old route (ignores risk):   base cost 166,  cost with risk 301,  average P(delay) on the way 0.533
+   new route (risk-aware):     base cost 192,  cost with risk 259,  average P(delay) on the way 0.253
+   The new route is +26 dearer in plain cost, but 43 (14.2%) cheaper once the risk of delay is counted.
+
+Muhammad Ahmad (0000479502) | Kamran Iqbal (0000486690) | Muhammad Sohail Hafeez (0000486687) | Muhammad Ali (0000455268)

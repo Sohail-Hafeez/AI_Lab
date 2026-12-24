@@ -1,0 +1,9 @@
+# Smart City Delivery Control Tower: libraries
+numpy>=1.26
+scipy>=1.11
+pandas>=2.0
+matplotlib>=3.8
+pgmpy>=1.0          # Bayesian network, exact inference only (rejection sampling is written by us)
+streamlit>=1.35     # dashboard (frontend)
+python-dotenv>=1.0  # reads the key from .env
+groq>=0.11          # Groq client for the LLM dispatcher

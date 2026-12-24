@@ -1,0 +1,173 @@
+{
+ "stamp": "Muhammad Ahmad (0000479502) | Kamran Iqbal (0000486690) | Muhammad Sohail Hafeez (0000486687) | Muhammad Ali (0000455268)",
+ "model": "openai/gpt-oss-120b",
+ "log": [
+  {
+   "request": "Plan a route that delivers stops 3 and 4 first, then 1 and 2.",
+   "expected": "plan_route",
+   "tool": "plan_route",
+   "args": {
+    "stops": [
+     3,
+     4,
+     1,
+     2
+    ]
+   },
+   "flag": "",
+   "result": {
+    "order": [
+     4,
+     3,
+     1,
+     2
+    ],
+    "cost": 394.0,
+    "feasible": true
+   }
+  },
+  {
+   "request": "Is the east corridor risky right now?",
+   "expected": "query_risk",
+   "tool": "query_risk",
+   "args": {
+    "zone": "east"
+   },
+   "flag": "",
+   "result": {
+    "zone": [
+     1,
+     2
+    ],
+    "p_delay": 0.86,
+    "roadworks": "no",
+    "congestion": "high"
+   }
+  },
+  {
+   "request": "How much would it cost to drive stops 1, 2, 3 in that order?",
+   "expected": "simulate",
+   "tool": "simulate",
+   "args": {
+    "stops": [
+     1,
+     2,
+     3
+    ]
+   },
+   "flag": "",
+   "result": {
+    "cost_in_given_order": 267.0,
+    "feasible": true
+   }
+  },
+  {
+   "request": "Move parcel 7 to slot 5 please.",
+   "expected": "reschedule",
+   "tool": "reschedule",
+   "args": {
+    "parcel_id": 7,
+    "slot": 5
+   },
+   "flag": "",
+   "result": {
+    "parcel_id": 7,
+    "new_slot": 5,
+    "note": "recorded"
+   }
+  },
+  {
+   "request": "What is the chance of a delay in the south-west of the city?",
+   "expected": "query_risk",
+   "tool": "query_risk",
+   "args": {
+    "zone": "south-west"
+   },
+   "flag": "",
+   "result": {
+    "zone": [
+     2,
+     0
+    ],
+    "p_delay": 0.785,
+    "roadworks": "yes",
+    "congestion": "low"
+   }
+  },
+  {
+   "request": "Give me a route to stop 6 that avoids risky areas.",
+   "expected": "plan_route",
+   "tool": "plan_route",
+   "args": {
+    "risk_aware": true,
+    "stops": [
+     6
+    ]
+   },
+   "flag": "",
+   "result": {
+    "order": [
+     6
+    ],
+    "cost": 258.56520223671504,
+    "feasible": true
+   }
+  },
+  {
+   "request": "Parcel 12 can't make it, push it to the last slot.",
+   "expected": "reschedule",
+   "tool": "reschedule",
+   "args": {
+    "parcel_id": 12,
+    "slot": 9
+   },
+   "flag": "",
+   "result": {
+    "parcel_id": 12,
+    "new_slot": 9,
+    "note": "recorded"
+   }
+  },
+  {
+   "request": "Deliver stop 9 first.",
+   "expected": "plan_route",
+   "tool": null,
+   "result": "no tool chosen",
+   "flag": "NO TOOL"
+  },
+  {
+   "request": "How risky is the middle of town?",
+   "expected": "query_risk",
+   "tool": "query_risk",
+   "args": {
+    "zone": "centre"
+   },
+   "flag": "",
+   "result": {
+    "zone": [
+     1,
+     1
+    ],
+    "p_delay": 0.86,
+    "roadworks": "no",
+    "congestion": "high"
+   }
+  },
+  {
+   "request": "What would stops 5 then 6 cost?",
+   "expected": "simulate",
+   "tool": "simulate",
+   "args": {
+    "stops": [
+     5,
+     6
+    ]
+   },
+   "flag": "",
+   "result": {
+    "cost_in_given_order": 220.0,
+    "feasible": true
+   }
+  }
+ ]
+}
